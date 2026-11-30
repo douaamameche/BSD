@@ -5,7 +5,7 @@ Outil de chiffrement classique, écrit sans bibliothèque de cryptographie.
 - **César** : chiffrer, déchiffrer, force brute sur les 25 clés (`C = (M + k) mod 26`)
 - **Substitution** : clé de 26 lettres (A devient la 1re lettre de la clé, B la 2e, etc.)
 - **Transposition par colonnes** : mot-clé, dernière ligne complétée par des X
-- - **Vigenère** : chiffrer et déchiffrer avec une clé
+- **Vigenère** : chiffrer et déchiffrer avec une clé
 - **Casseur de Vigenère** : retrouver la clé d'un texte quand on connaît sa longueur L
 
 ## Utilisation
