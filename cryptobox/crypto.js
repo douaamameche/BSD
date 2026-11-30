@@ -1,6 +1,7 @@
 /* CryptoBox : brique 1. Logique de chiffrement, sans bibliothèque. */
 const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const clean = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"");
+const cleanVig = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
 const mod = (n,m) => ((n % m) + m) % m;
 
 /* César : C = (M + k) mod 26 */
