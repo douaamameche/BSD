@@ -39,3 +39,42 @@ function transDec(s, key){
   order.forEach((col, j) => { for (let r = 0; r < rows; r++) grid[r*n + col] = s[j*rows + r]; });
   return grid.join("");
 }
+
+
+
+/*   TP2 : Vigenère */
+
+function vigenere(texte, cle, sens){
+  texte = cleanVig(texte);
+  cle = clean(cle);                       
+  if (!cle) throw new Error("La clé doit contenir au moins une lettre.");
+  let o = "";
+  let i = 0;                            
+  for (const c of texte){
+    if (c >= "A" && c <= "Z"){
+      const d = A.indexOf(cle[i % cle.length]);
+      o += A[mod(A.indexOf(c) + sens * d, 26)];
+      i++;
+    } else {
+      o += c;                         
+    }
+  }
+  return o;
+}
+const vigChiffrer = (t, k) => vigenere(t, k, 1);
+const vigDechiffrer = (t, k) => vigenere(t, k, -1);
+
+/* Casseur : retrouve la clé de longueur L */
+function casser(texte, L){
+  const lettres = clean(texte);           // 1. garder seulement les lettres
+  if (lettres.length < L) throw new Error("Le texte est trop court pour une clé de " + L + " lettres.");
+  let cle = "";
+  for (let col = 0; col < L; col++){      // 2. L colonnes : lettres col, col+L, col+2L...
+    const compte = new Array(26).fill(0);
+    for (let j = col; j < lettres.length; j += L) compte[A.indexOf(lettres[j])]++;
+    let best = 0;                         // 3. lettre la plus fréquente (un E chiffré)
+    for (let k = 1; k < 26; k++) if (compte[k] > compte[best]) best = k;
+    cle += A[mod(best - 4, 26)];          // 4-5. décalage = lettre - E (+26 si négatif) -> lettre de clé
+  }
+  return cle;                             // 6. les L lettres assemblées
+}
