@@ -105,4 +105,5 @@ Projet **pédagogique** : à ne pas utiliser pour protéger de vraies données.
 | 2 | Vigenère, casser sans la clé, principe de Kerckhoffs | Brique 2 : Vigenère et casseur |
 | 3 | Chiffrement asymétrique, RSA, hachage SHA-256, signature | Brique 3 : RSA jouet et empreintes SHA-256 |
 
-**Auteures** : douaamameche et *(nom de la binôme à compléter)*.
+C'est le binome CHOHRA INES et MAMECHE DOUAA 
+
