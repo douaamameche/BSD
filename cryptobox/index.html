@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CryptoBox · brique 1</title>
+<title>CryptoBox · brique 3</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
-<header><h1>CryptoBox</h1><span class="tag">brique 1 · trois couches</span></header>
+<header><h1>CryptoBox</h1><span class="tag">brique 3 · RSA et SHA-256</span></header>
 
 <main class="card">
   <div class="tabs" role="tablist">
@@ -19,6 +19,10 @@
     <button role="tab" aria-selected="false" data-t="trans">Transposition</button>
     <button role="tab" aria-selected="false" data-t="vig">Vigenère</button>
     <button role="tab" aria-selected="false" data-t="cas">Casseur</button>
+    <button role="tab" aria-selected="false" data-t="rsa">RSA</button>
+    <button role="tab" aria-selected="false" data-t="casse">Casse RSA</button>
+    <button role="tab" aria-selected="false" data-t="sha">SHA-256</button>
+    <button role="tab" aria-selected="false" data-t="mdp">Mot de passe</button>
   </div>
 
   <div id="p-tp1">
@@ -29,6 +33,8 @@
 
     <div id="p-caesar">
       <label for="k">Clé k (0 à 25)</label><input id="k" type="number" min="0" max="25" value="3">
+      <label for="lang">Langue du message (sert au choix automatique de k)</label>
+      <select id="lang"><option value="fr" selected>Français</option><option value="en">Anglais</option></select>
     </div>
     <div id="p-subst" hidden>
       <label for="sk">Clé : 26 lettres distinctes</label><input id="sk" value="QWERTYUIOPASDFGHJKLZXCVBNM" maxlength="40">
@@ -40,7 +46,7 @@
     <div class="row">
       <button class="act enc" id="enc">Chiffrer</button>
       <button class="act dec" id="dec">Déchiffrer</button>
-      <button class="act alt" id="brute">Force brute (25 clés)</button>
+      <button class="act alt" id="brute">Force brute + meilleur k automatique</button>
     </div>
 
     <div class="out" aria-live="polite">
@@ -48,6 +54,8 @@
       <div id="res" class="res">—</div>
       <button class="copy" id="copy" hidden>Copier</button>
     </div>
+
+    <div class="auto" id="auto" hidden></div>
 
     <div class="brute" id="bt" hidden>
       <table id="btb"></table>
@@ -94,6 +102,91 @@
       <b>Message déchiffré</b>
       <div id="cres" class="res">—</div>
     </div>
+
+  </div>
+
+  <div id="p-rsa" hidden>
+
+    <h2 class="sec">1 · Fabriquer les clés</h2>
+    <div class="grid3">
+      <div><label for="rp">p (premier)</label><input id="rp" class="raw" inputmode="numeric" value="5"></div>
+      <div><label for="rq">q (premier)</label><input id="rq" class="raw" inputmode="numeric" value="11"></div>
+      <div><label for="re0">e</label><input id="re0" class="raw" inputmode="numeric" value="3"></div>
+    </div>
+    <div class="row"><button class="act enc" id="rgen">Générer les clés</button></div>
+    <div class="out" aria-live="polite">
+      <b>Clés</b>
+      <div id="rkeys" class="res small">—</div>
+    </div>
+
+    <h2 class="sec">2 · Chiffrer et déchiffrer</h2>
+    <p class="hint">Les champs n, e et d sont remplis par la génération ; on peut aussi les saisir directement (par exemple une clé privée donnée par le sujet).</p>
+    <div class="grid3">
+      <div><label for="rn">n</label><input id="rn" class="raw" inputmode="numeric" value="55"></div>
+      <div><label for="re">e (clé publique)</label><input id="re" class="raw" inputmode="numeric" value="3"></div>
+      <div><label for="rd">d (clé privée)</label><input id="rd" class="raw" inputmode="numeric" value="27"></div>
+    </div>
+    <label for="rmsg">Message : un mot (A = 0 … Z = 25) ou des nombres séparés par des espaces</label>
+    <textarea id="rmsg" spellcheck="false" placeholder="BSD    ou    1 2 27"></textarea>
+    <div class="row">
+      <button class="act enc" id="renc">Chiffrer (avec n, e)</button>
+      <button class="act dec" id="rdec">Déchiffrer (avec n, d)</button>
+    </div>
+    <div class="out" aria-live="polite">
+      <b>Résultat</b>
+      <div id="rres" class="res small">—</div>
+    </div>
+
+  </div>
+
+  <div id="p-casse" hidden>
+
+    <p class="hint">On ne connaît que la clé publique (n, e) et le message chiffré : on cherche p et q en essayant les diviseurs 2, 3, 4… de n.</p>
+    <div class="grid2">
+      <div><label for="kn">n</label><input id="kn" class="raw" inputmode="numeric" value="3233"></div>
+      <div><label for="ke">e</label><input id="ke" class="raw" inputmode="numeric" value="17"></div>
+    </div>
+    <label for="kc">Message chiffré (nombres séparés par des espaces)</label>
+    <textarea id="kc" spellcheck="false" placeholder="2790 1313 745"></textarea>
+    <div class="row"><button class="act alt" id="kgo">Casser la clé et déchiffrer</button></div>
+    <div class="out" aria-live="polite">
+      <b>Déroulement</b>
+      <div id="kres" class="res small">—</div>
+    </div>
+
+  </div>
+
+  <div id="p-sha" hidden>
+
+    <h2 class="sec">1 · Empreinte d'un texte</h2>
+    <label for="hmsg">Texte (tel quel : majuscules, espaces et accents comptent)</label>
+    <textarea id="hmsg" class="raw" spellcheck="false" placeholder="abc"></textarea>
+    <div class="row"><button class="act enc" id="htxt">Calculer l'empreinte</button></div>
+    <div class="out" aria-live="polite"><b>SHA-256 du texte</b><div id="hres" class="res hash">—</div></div>
+
+    <h2 class="sec">2 · Empreinte d'un fichier</h2>
+    <input id="hf" type="file" class="raw">
+    <div class="out" aria-live="polite"><b>SHA-256 du fichier</b><div id="hfres" class="res hash">—</div></div>
+
+    <h2 class="sec">3 · Comparer deux fichiers</h2>
+    <label for="hc1">Fichier 1</label><input id="hc1" type="file" class="raw">
+    <label for="hc2">Fichier 2</label><input id="hc2" type="file" class="raw">
+    <div class="row"><button class="act alt" id="hcmp">Comparer</button></div>
+    <div class="out" aria-live="polite"><b>Verdict</b><div id="hcres" class="res small">—</div></div>
+
+  </div>
+
+  <div id="p-mdp" hidden>
+
+    <p class="hint">Bonus : retrouver un mot de passe de 4 lettres majuscules à partir de son empreinte SHA-256. Le programme essaie AAAA, AAAB… jusqu'à ZZZZ (456 976 possibilités) sur cette machine.</p>
+    <label for="mh">Empreinte SHA-256 (64 caractères hexadécimaux)</label>
+    <input id="mh" class="raw" spellcheck="false" placeholder="49d9777d…" value="">
+    <div class="row">
+      <button class="act enc" id="mgo">Retrouver le mot de passe</button>
+      <button class="act dec" id="mstop" hidden>Arrêter</button>
+    </div>
+    <progress id="mbar" value="0" max="100" hidden></progress>
+    <div class="out" aria-live="polite"><b>Résultat</b><div id="mres" class="res small">—</div></div>
 
   </div>
 

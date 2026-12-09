@@ -19,10 +19,10 @@ h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:70
 .card{background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,122,200,.5);border-radius:30px;padding:26px 24px;
   box-shadow:0 0 0 6px rgba(13,4,9,.35),0 0 70px rgba(255,31,169,.3),inset 0 0 0 1px rgba(232,185,138,.25)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;padding:5px;border-radius:999px;background:rgba(0,0,0,.4);border:1px solid rgba(255,122,200,.25)}
-.tabs button{flex:1 1 110px;font:500 17px "Cormorant Garamond",Georgia,serif;font-style:italic;font-size:20px;padding:9px 8px;background:transparent;color:var(--rose);border:0;border-radius:999px;cursor:pointer}
+.tabs button{flex:1 1 96px;font:500 17px "Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;padding:9px 8px;background:transparent;color:var(--rose);border:0;border-radius:999px;cursor:pointer}
 .tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--fuchsia),#b0007a);color:#fff;box-shadow:0 0 22px rgba(255,31,169,.75)}
 label{display:block;font:italic 500 20px "Cormorant Garamond",Georgia,serif;margin:16px 0 6px;color:var(--gold)}
-textarea,input{width:100%;font:500 18px "Jost",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.55);color:var(--blush);border:1px solid rgba(232,185,138,.55);border-radius:14px;padding:12px 14px}
+textarea,input,select{width:100%;font:500 18px "Jost",sans-serif;letter-spacing:.18em;text-transform:uppercase;background:rgba(0,0,0,.55);color:var(--blush);border:1px solid rgba(232,185,138,.55);border-radius:14px;padding:12px 14px}
 textarea{min-height:96px;resize:vertical}
 textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--fuchsia);outline-offset:2px;box-shadow:0 0 18px rgba(255,31,169,.5)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
@@ -48,3 +48,26 @@ td:first-child{color:var(--fuchsia);font-weight:500;width:74px;letter-spacing:.0
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:no-preference){ h1{animation:glow 4s ease-in-out infinite alternate} }
 @keyframes glow{from{text-shadow:0 0 10px rgba(255,31,169,.7),0 0 28px rgba(255,31,169,.4),0 2px 0 rgba(0,0,0,.5)}to{text-shadow:0 0 14px rgba(255,31,169,1),0 0 52px rgba(255,31,169,.7),0 2px 0 rgba(0,0,0,.5)}}
+
+select option{background:#0d0409;color:#fbeaf3}
+select{cursor:pointer}
+.auto{margin-top:14px;border:1px solid var(--fuchsia);border-radius:18px;padding:14px 18px;background:rgba(255,31,169,.1);box-shadow:0 0 30px rgba(255,31,169,.25)}
+.auto .lbl{font:italic 500 19px "Cormorant Garamond",Georgia,serif;color:var(--rose)}
+.auto .big{font:italic 700 clamp(30px,7vw,46px)/1.1 "Playfair Display",Georgia,serif;color:var(--blush);text-shadow:0 0 14px rgba(255,31,169,.8);margin:2px 0 8px}
+.auto .txt{font-size:20px;letter-spacing:.16em;word-break:break-all;color:var(--blush);margin-bottom:8px}
+.auto .note{font-size:14px;color:rgba(251,234,243,.85);margin-top:6px}
+.badge{display:inline-block;padding:1px 14px;border-radius:999px;font-weight:500;border:1px solid}
+.badge.high{color:var(--ok);border-color:var(--ok)} .badge.mid{color:var(--gold);border-color:var(--gold)} .badge.low{color:var(--bad);border-color:var(--bad)}
+tr.best td{background:rgba(255,31,169,.24);color:#fff}
+td.p{width:84px;text-align:right;letter-spacing:.02em;color:var(--gold)}
+
+/* TP3 */
+.sec{font:italic 700 26px "Playfair Display",Georgia,serif;color:var(--blush);margin:28px 0 4px;text-shadow:0 0 12px rgba(255,31,169,.5)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:520px){.grid3{grid-template-columns:1fr}}
+.raw{text-transform:none;letter-spacing:.04em}
+.res.small{font-size:17px;letter-spacing:.03em;white-space:pre-wrap;word-break:break-word}
+.res.hash{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;letter-spacing:0;white-space:pre-wrap;word-break:break-all}
+input[type=file]{padding:10px 12px;font-size:15px;cursor:pointer}
+progress{width:100%;height:10px;margin-top:16px;accent-color:var(--fuchsia)}
