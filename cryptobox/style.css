@@ -71,3 +71,71 @@ td.p{width:84px;text-align:right;letter-spacing:.02em;color:var(--gold)}
 .res.hash{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;letter-spacing:0;white-space:pre-wrap;word-break:break-all}
 input[type=file]{padding:10px 12px;font-size:15px;cursor:pointer}
 progress{width:100%;height:10px;margin-top:16px;accent-color:var(--fuchsia)}
+
+/* TP4 : enquête */
+.fp{display:block;max-width:100%;height:auto;margin:8px 0 14px;border-radius:14px;border:1px solid rgba(255,122,200,.5)}
+#etrace{width:150px}
+#etab-wrap{max-height:320px;overflow:auto}
+#etab{width:100%;border-collapse:collapse}
+#etab th,#etab td{padding:4px 10px;text-align:left}
+#etab tr.best{background:rgba(141,255,176,.18)}
+
+/* TP4  : poudrage USB + déchiffrement animé + empreintes côte à côte */
+.usb{position:relative;width:100%;max-width:600px;aspect-ratio:2/1;margin:10px 0;border-radius:18px;overflow:hidden;isolation:isolate;border:1px solid rgba(255,122,200,.5);background:#14060f;touch-action:none;cursor:crosshair}
+.usb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#usb-trace{position:absolute;left:52.5%;top:25%;width:25%;height:50%;border-radius:50%;mix-blend-mode:screen;filter:grayscale(1) invert(1) contrast(2.4) brightness(1.15);pointer-events:none;user-select:none}
+#usb-brush{position:absolute;font-size:34px;line-height:1;pointer-events:none;transform:translate(-6px,-28px);z-index:5}
+.usb.flash::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:flash .8s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+
+.anim{margin-top:18px;border:1px solid var(--fuchsia);border-radius:18px;padding:14px 16px;background:rgba(255,31,169,.08);box-shadow:0 0 30px rgba(255,31,169,.2)}
+.atitle{display:block;font:italic 500 20px "Cormorant Garamond",Georgia,serif;color:var(--rose)}
+.ainfo{min-height:50px;margin:6px 0;font-size:17px;letter-spacing:.02em;color:var(--blush)}
+.ainfo b{color:var(--gold)}
+.alpha{display:flex;gap:2px;margin:8px 0 12px}
+.alpha span{flex:1;min-width:0;text-align:center;font-size:12px;padding:3px 0;border-radius:6px;background:rgba(0,0,0,.45);color:rgba(251,234,243,.6);transition:background .25s,color .25s}
+.alpha span.walk{background:rgba(232,185,138,.3);color:var(--gold)}
+.alpha span.from{background:var(--fuchsia);color:#fff}
+.alpha span.to{background:var(--ok);color:#0d0409;font-weight:500}
+.vgrid{position:relative;max-height:260px;overflow:auto;display:flex;flex-wrap:wrap;gap:4px;padding:8px;border:1px solid rgba(232,185,138,.35);border-radius:14px;background:rgba(0,0,0,.5)}
+.vc{display:flex;flex-direction:column;align-items:center;width:26px;padding:3px 0;border-radius:8px;background:rgba(255,255,255,.04);font:500 17px ui-monospace,Menlo,Consolas,monospace;transition:transform .2s,background .2s}
+.vc i{font-style:normal;height:24px;line-height:24px}
+.vc .c{color:var(--blush)}
+.vc .k{color:var(--gold);opacity:0;transition:opacity .25s}
+.vc .p{color:var(--ok);opacity:0;transition:opacity .25s .3s}
+.vc.cur{background:rgba(255,31,169,.35);box-shadow:0 0 16px rgba(255,31,169,.8);transform:scale(1.12)}
+.vc.cur .k,.vc.cur .p,.vc.done .k,.vc.done .p{opacity:1}
+.vc.done{background:rgba(141,255,176,.08)}
+.vc.vo{width:14px}
+.vbr{flex-basis:100%;height:0}
+.arow .act{flex:1 1 110px;font-size:16px;padding:9px}
+#eanim-speed{flex:1 1 110px;width:auto;font-size:15px;letter-spacing:.02em;border-radius:999px;padding:9px}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.duo figure{margin:0}
+.duo img.fp{width:100%}
+.duo figcaption{font:italic 500 17px "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+
+/* TP4 : miniatures, loupe, animation de la zone */
+#etab-wrap{max-height:440px}
+#etab td{vertical-align:middle}
+.thumb{display:block;width:44px;height:56px;object-fit:cover;border-radius:6px;border:1px solid rgba(255,122,200,.5);background:#fff;cursor:zoom-in;transition:transform .15s,border-color .15s}
+.thumb:hover{transform:scale(1.12);border-color:var(--fuchsia)}
+.sbar{display:block;height:5px;margin-top:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:3px;background:var(--rose);opacity:.7}
+.sbar.over i{background:var(--ok);opacity:1}
+.lb{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,2,8,.9);cursor:zoom-out;padding:16px}
+.lb img{max-width:90vw;max-height:78vh;border-radius:12px;border:2px solid var(--fuchsia);background:#fff}
+.lbcap{font:italic 500 20px "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+
+.zstage{--k:1;--cx:75;--cy:75;--rot:0deg;--tx:0;--ty:0;position:relative;overflow:hidden;border-radius:12px;line-height:0}
+.zstage .fp{width:100%;display:block}
+.zmove{position:absolute;left:0;top:0;transform:translate(calc(var(--cx) * var(--k) * 1px),calc(var(--cy) * var(--k) * 1px));pointer-events:none}
+.ztrace{position:absolute;left:0;top:0;width:calc(var(--k) * 300px);height:calc(var(--k) * 300px);opacity:.5;clip-path:circle(41%);transform:translate(-50%,-50%) rotate(var(--rot))}
+.zbox{position:absolute;left:0;top:0;width:calc(var(--k) * 150px);height:calc(var(--k) * 150px);box-sizing:border-box;border:3px dashed #ff2a2a;box-shadow:0 0 14px rgba(255,42,42,.8);transform:translate(-50%,-50%)}
+.zbox.lock{border-style:solid;border-width:4px;animation:zlock .6s ease-out}
+@keyframes zlock{0%{box-shadow:0 0 0 0 rgba(255,42,42,.9)}100%{box-shadow:0 0 0 40px rgba(255,42,42,0)}}
+.zcircle{--zs:0;position:absolute;left:0;top:0;width:calc(var(--k) * 240px);height:calc(var(--k) * 240px);box-sizing:border-box;border:3px solid #ffbe00;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) translate(calc(var(--tx) * var(--k) * 1px),calc(var(--ty) * var(--k) * 1px)) scale(var(--zs));transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
+.zstage.found .zcircle{--zs:1}
+.zlabel{position:absolute;left:8px;right:8px;bottom:8px;padding:5px 10px;border-radius:999px;background:rgba(13,4,9,.78);color:var(--blush);font-size:14px;line-height:1.3;letter-spacing:.02em}
+.zstage.found .zlabel{color:var(--ok)}

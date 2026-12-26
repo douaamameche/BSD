@@ -4,13 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CryptoBox · brique 3</title>
+<title>CryptoBox · brique 4</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
-<header><h1>CryptoBox</h1><span class="tag">brique 3 · RSA et SHA-256</span></header>
+<header><h1>CryptoBox</h1><span class="tag">brique 4 · Enquête</span></header>
 
 <main class="card">
   <div class="tabs" role="tablist">
@@ -23,6 +23,7 @@
     <button role="tab" aria-selected="false" data-t="casse">Casse RSA</button>
     <button role="tab" aria-selected="false" data-t="sha">SHA-256</button>
     <button role="tab" aria-selected="false" data-t="mdp">Mot de passe</button>
+    <button role="tab" aria-selected="false" data-t="enq">Enquête</button>
   </div>
 
   <div id="p-tp1">
@@ -190,6 +191,85 @@
 
   </div>
 
+  <div id="p-enq" hidden>
+
+    <p class="hint">La trace relevée sur la clé USB est comparée à chaque suspect (score OpenCV, voir score.py). Si un score dépasse le seuil, c'est le coupable : son nom est la clé de Vigenère.</p>
+
+    <h2 class="sec">0 · Poudrage de la clé USB</h2>
+    <p class="hint">Phase manuelle : passe le pinceau sur la clé (souris ou doigt). La poudre s'accroche aux sillons laissés par le doigt et fait apparaître la trace.</p>
+    <div class="usb" id="usb">
+      <canvas id="usb-base" width="600" height="300"></canvas>
+      <img id="usb-trace" src="assets/trace.png" alt="" draggable="false">
+      <canvas id="usb-cover" width="600" height="300"></canvas>
+      <span id="usb-brush" aria-hidden="true" hidden>🖌️</span>
+    </div>
+    <progress id="usb-bar" value="0" max="100"></progress>
+    <div id="usb-pct" class="hint" aria-live="polite">Poudre révélée : 0 %</div>
+    <div class="row">
+      <button class="act alt" id="usb-auto">Poudrer automatiquement</button>
+      <button class="act dec" id="usb-reset">Recommencer</button>
+      <button class="act enc" id="usb-photo" hidden>📸 Relever la trace</button>
+    </div>
+
+    <h2 class="sec">1 · La trace</h2>
+    <img id="etrace" class="fp" src="assets/trace.png" alt="Trace relevée sur la clé USB" width="150" height="150">
+
+    <h2 class="sec">2 · Scores des suspects</h2>
+    <label for="eseuil">Seuil</label>
+    <input id="eseuil" class="raw" type="number" step="0.01" min="0" max="1" value="0.60">
+    <p class="hint">Clique sur une miniature pour agrandir l'empreinte.</p>
+    <div class="brute" id="etab-wrap"><table id="etab"></table></div>
+
+    <h2 class="sec">3 · Déchiffrer avec la clé du coupable</h2>
+    <label for="etxt">Message chiffré</label>
+    <textarea id="etxt" class="raw" spellcheck="false"></textarea>
+    <div class="row">
+      <button class="act enc" id="ego">Trouver le coupable et déchiffrer</button>
+    </div>
+    <p class="hint">Le déchiffrement s'anime juste en dessous, lettre par lettre.</p>
+    <div class="out" aria-live="polite">
+      <b>Coupable (clé)</b><div id="ecoup" class="res small">—</div>
+      <b>Phrase déchiffrée</b><div id="ephr" class="res small">—</div>
+      <b>Code à saisir</b><div id="ecode" class="res">—</div>
+    </div>
+
+    <div class="anim" id="eanim" hidden>
+      <b class="atitle">Déchiffrement pas à pas (Vigenère, clé <span id="eanim-key"></span>)</b>
+      <p class="hint">Déchiffrer = reculer dans l'alphabet du nombre de places donné par la lettre de la clé (A = 0 … Z = 25). Pour chaque lettre : en haut le chiffré, au milieu la lettre de la clé, en bas la lettre claire.</p>
+      <p class="ainfo" id="eanim-info" aria-live="polite"></p>
+      <div class="alpha" id="eanim-alpha" aria-hidden="true"></div>
+      <div class="vgrid" id="eanim-grid"></div>
+      <div class="row arow">
+        <button class="act enc" id="eanim-play">⏸ Pause</button>
+        <button class="act dec" id="eanim-step">Étape ›</button>
+        <button class="act dec" id="eanim-end">Fin ⏭</button>
+        <button class="act alt" id="eanim-restart">↺ Recommencer</button>
+        <select id="eanim-speed" class="raw" aria-label="Vitesse"><option value="1200">Lent</option><option value="600" selected>Normal</option><option value="250">Rapide</option><option value="80">Très rapide</option></select>
+      </div>
+    </div>
+
+    <div id="lb" class="lb" hidden><img id="lb-img" alt=""><div id="lb-cap" class="lbcap"></div></div>
+
+    <h2 class="sec">4 · Empreinte du coupable</h2>
+    <div class="duo" id="eduo" hidden>
+      <figure id="ecfig1"><img id="ecimg" class="fp" alt="" hidden><figcaption>Empreinte du coupable</figcaption></figure>
+      <figure id="ecfig2" hidden>
+        <div class="zstage" id="zstage">
+          <img id="zimg" class="fp" alt="">
+          <div class="zcircle" id="zcircle"></div>
+          <div class="zmove">
+            <img class="ztrace" src="assets/trace.png" alt="" draggable="false">
+            <div class="zbox" id="zbox"></div>
+          </div>
+          <div class="zlabel" id="zlabel" aria-live="polite"></div>
+        </div>
+        <figcaption>Annotée : carré rouge = zone comparée, cercle jaune = étendue de la trace</figcaption>
+        <button class="act alt" id="zreplay">↺ Rejouer la recherche</button>
+      </figure>
+    </div>
+
+  </div>
+
 </main>
 
 <section class="tests" aria-label="Tests intégrés">
@@ -199,6 +279,7 @@
 </div>
 
 <script src="crypto.js"></script>
+<script src="enquete-data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

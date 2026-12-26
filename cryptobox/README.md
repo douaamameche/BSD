@@ -107,3 +107,92 @@ Projet **pédagogique** : à ne pas utiliser pour protéger de vraies données.
 
 C'est le binome CHOHRA INES et MAMECHE DOUAA 
 
+
+
+## Brique 4 · Enquête « L'interro a fuité » (Team 26)
+
+**Programme :** `score.py` (Python 3 + OpenCV, `pip install opencv-python`). Lancer depuis ce dossier : `python3 score.py`. La fonction `score(trace, empreinte)` est celle de l'enonce.
+Il charge la trace (`assets/trace.png`) et chaque empreinte (`assets/empreintes/*.png`) en niveaux de gris, applique le programme de score de l'énoncé et affiche le classement. L'onglet **Enquête** de CryptoBox affiche ces scores, trouve le coupable et déchiffre le message avec Vigenère (`vigDechiffrer` de `crypto.js`).
+
+**Seuil utilisé : 0,60.** Au-dessus, c'est le coupable ; sinon la réponse est `INCONNU`.
+
+**Résultat :** coupable = **TILLEUL** (score 0,8353). Clé Vigenère : `TILLEUL`.
+Message déchiffré : `MENACE REPOUSSEE : LE VRAI SUJET EST EN LIEU SUR, LOIN DE VOTRE ORDINATEUR. LE CODE EST CHOUFLEUR.`
+**Code : `CHOUFLEUR`**
+
+### Tableau de tous les scores
+
+| Clé | Score | Origine |
+|---|---|---|
+| TILLEUL | 0.8353 |  |
+| PEUPLIER | 0.4329 |  |
+| LILAS | 0.4107 |  |
+| CUMIN | 0.3991 | carnet, team 51 |
+| CYPRES | 0.3872 |  |
+| MIMOSA | 0.3682 |  |
+| VANILLE | 0.3678 |  |
+| FRAMBOISE | 0.3596 |  |
+| PIVOINE | 0.3582 |  |
+| POIVRIER | 0.3478 |  |
+| GLYCINE | 0.3404 |  |
+| BAMBOU | 0.3395 |  |
+| TULIPE | 0.3381 | carnet, team 33 |
+| BOULEAU | 0.3363 |  |
+| CORIANDRE | 0.3322 |  |
+| SEQUOIA | 0.3256 |  |
+| GINGEMBRE | 0.3088 |  |
+| ROMARIN | 0.3018 |  |
+| ORANGER | 0.2787 |  |
+| PIMENT | 0.2784 |  |
+| OLIVIER | 0.2738 |  |
+| AMANDE | 0.2702 |  |
+| ERABLE | 0.2698 |  |
+| SAFRAN | 0.2681 |  |
+| MYRTILLE | 0.2630 | carnet, team 26 |
+| MUSCADE | 0.2618 |  |
+| JASMIN | 0.2580 |  |
+| MELEZE | 0.2577 |  |
+| CHENE | 0.2566 |  |
+| BASILIC | 0.2509 | carnet, team 18 |
+| ORCHIDEE | 0.2458 |  |
+| ANIS | 0.2425 |  |
+| NOYER | 0.2351 |  |
+| FIGUIER | 0.2346 |  |
+| EBENE | 0.2324 |  |
+| FUSAIN | 0.2256 |  |
+| PLATANE | 0.2252 | carnet, team 8 |
+| CERISIER | 0.2246 |  |
+| TAMARIN | 0.2230 |  |
+| NOISETTE | 0.2228 |  |
+| COTON | 0.2205 |  |
+| SAPIN | 0.2194 |  |
+| LAVANDE | 0.2090 |  |
+| MENTHE | 0.2063 |  |
+| PECHER | 0.2055 |  |
+| CANNELLE | 0.2054 |  |
+| ACACIA | 0.2024 |  |
+| CITRON | 0.0925 |  |
+
+### Le piège rencontré : le faux jumeau
+
+Plusieurs empreintes ressemblent à celle du coupable : PEUPLIER et CUMIN (team 51) ont, comme TILLEUL, un motif en spirale (tourbillon) au centre. À l'œil, on pourrait les confondre : ce sont des **faux jumeaux**.
+
+Le score les départage nettement : TILLEUL obtient **0,8353**, contre 0,4329 pour PEUPLIER et 0,3991 pour CUMIN, soit un écart d'environ 0,40. Deux choses évitent de se tromper :
+
+- on compare le **centre de la trace** (le fond gris de la clé fausserait le score) et on teste des rotations de -60° à 60° ;
+- le **seuil de 0,60** est placé entre le meilleur faux jumeau (0,4329) et le coupable (0,8353).
+
+Le seuil protège aussi contre le **faux doigt** (une trace qui n'appartient à personne de la promo) : si aucun score ne dépasse 0,60, le programme répond `INCONNU` au lieu d'accuser quelqu'un. Ici, ce n'est pas le cas : TILLEUL dépasse nettement le seuil.
+
+### Bonus : empreinte du coupable annotée
+
+Le carré rouge montre la zone de l'empreinte TILLEUL où le centre de la trace correspond le mieux (rotation de la trace : -26°, position précisée à la résolution d'origine). Le cercle jaune montre l'étendue de la trace entière.
+
+![Empreinte TILLEUL annotée](assets/TILLEUL_annotee.png)
+
+### Interface : animations (bonus)
+
+- **Poudrage de la clé USB (phase 1, manuelle)** : on passe le pinceau sur la clé ; la poudre s'accroche aux sillons et fait apparaître la trace (bouton « Poudrer automatiquement » en secours). Une fois la trace révélée, « Relever la trace » l'affiche.
+- **Déchiffrement animé** : Vigenère lettre par lettre (lettre chiffrée, lettre de la clé, décalage, lettre claire), avec lecture / pause / étape / vitesse.
+- **Liste des suspects** : chaque ligne montre la miniature de l'empreinte (clic = agrandir) et une barre de score (verte au-dessus du seuil).
+- **Empreinte du coupable animée** : l'empreinte est affichée à côté d'une copie où la trace tourne et balaie l'empreinte (angles de -60° à 60°, comme `score.py`), puis se pose à la meilleure position : carré rouge = zone comparée, cercle jaune = étendue de la trace. Les positions viennent de `python3 score.py --zones`.
